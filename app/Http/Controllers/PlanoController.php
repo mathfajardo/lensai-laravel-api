@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\PlanoResource;
 use App\Models\Plano;
 use App\Traits\HttpResponses;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class PlanoController extends Controller
 {
@@ -23,7 +25,27 @@ class PlanoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validator = Validator::make($request->all(), [
+            'nome' => 'required',
+            'valor' => 'required',
+            'limite_usuarios' => 'required',
+            'ativo' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return $this->error('Erro na validação', 422, $validator->errors());
+        }
+
+        $data = $validator->validated();
+
+        $criado = Plano::create($data);
+
+        if ($criado) {
+            return $this->response('Plano criado com sucesso', 200, $criado);
+        }
+
+        return $this->error('Erro ao criar plano', 400);
+
     }
 
     /**
@@ -31,7 +53,7 @@ class PlanoController extends Controller
      */
     public function show(Plano $plano)
     {
-        //
+        return new PlanoResource($plano);
     }
 
     /**
@@ -39,7 +61,22 @@ class PlanoController extends Controller
      */
     public function update(Request $request, Plano $plano)
     {
-        //
+        $validator = Validator::make($request->all(), [
+            'nome' => 'required',
+            'valor' => 'required',
+            'limite_usuarios' => 'required',
+            'ativo' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return $this->error('Erro na validação', 422, $validator->errors());
+        }
+
+        $data = $validator->validate();
+
+        $plano->update($data);
+
+        return $this->response('Plano atualizado com sucesso', 200, $plano);
     }
 
     /**
@@ -47,6 +84,8 @@ class PlanoController extends Controller
      */
     public function destroy(Plano $plano)
     {
-        //
+        $desativa = $plano->update(['ativo' => false]);
+
+        return $this->response('Plano desativado com sucesso', 200);
     }
 }

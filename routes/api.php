@@ -10,6 +10,10 @@ Route::middleware(['auth:sanctum'])->group(function () {
     // rota para apenas admin
     Route::middleware(['auth:sanctum', 'abilities:admin'])->group(function () {
         Route::get('/planos', [PlanoController::class, 'index']);
+        Route::get('/planos/{plano}', [PlanoController::class, 'show']);
+        Route::post('/planos', [PlanoController::class, 'store']);
+        Route::put('/planos/{plano}', [PlanoController::class, 'update']);
+        Route::delete('/planos/{plano}', [PlanoController::class, 'destroy']);
     });
 
     // rota apenas para user
