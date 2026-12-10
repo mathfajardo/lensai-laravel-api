@@ -3,16 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Plano;
+use App\Traits\HttpResponses;
 use Illuminate\Http\Request;
 
 class PlanoController extends Controller
 {
+    use HttpResponses;
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        return (new Plano)->filter($request);
     }
 
     /**
