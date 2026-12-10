@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Empresa;
+use App\Models\Plano;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,11 +17,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $planos = Plano::factory(10)->create();
+        $empresas = Empresa::factory(10)->recycle($planos)->create();
+        User::factory(10)->recycle($empresas)->create();
     }
 }
