@@ -2,17 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\EmpresaResource;
 use App\Models\Empresa;
+use App\Traits\HttpResponses;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class EmpresaController extends Controller
 {
+    use HttpResponses;
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        return (new Empresa)->filter($request);
     }
 
     /**
@@ -20,7 +25,29 @@ class EmpresaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validator = Validator::make($request->all(), [
+            'plano_id' => 'required',
+            'tipo_documento' => 'required',
+            'documento' => 'required',
+            'nome' => 'required',
+            'data_vencimento' => 'required',
+            'ativo' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return $this->error('Erro na validação', 422, $validator->errors());
+        }
+
+        $data = $validator->validated();
+
+        $criado = Empresa::create($data);
+
+        if ($criado) {
+            return $this->response('Empresa criada com sucesso', 200, $criado);
+        }
+
+        return $this->error('Erro ao criar empresa', 400);
+
     }
 
     /**
@@ -28,7 +55,7 @@ class EmpresaController extends Controller
      */
     public function show(Empresa $empresa)
     {
-        //
+        return new EmpresaResource($empresa);
     }
 
     /**
@@ -36,7 +63,24 @@ class EmpresaController extends Controller
      */
     public function update(Request $request, Empresa $empresa)
     {
-        //
+        $validator = Validator::make($request->all(), [
+            'plano_id' => 'required',
+            'tipo_documento' => 'required',
+            'documento' => 'required',
+            'nome' => 'required',
+            'data_vencimento' => 'required',
+            'ativo' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return $this->error('Erro na validação', 422, $validator->errors());
+        }
+
+        $data = $validator->validate();
+
+        $empresa->update($data);
+
+        return $this->response('Empresa atualizada com sucesso', 200, $empresa);
     }
 
     /**
@@ -44,6 +88,8 @@ class EmpresaController extends Controller
      */
     public function destroy(Empresa $empresa)
     {
-        //
+        $desativa = $empresa->update(['ativo' => false]);
+
+        return $this->response('Empresa desativada com sucesso', 200);
     }
 }
