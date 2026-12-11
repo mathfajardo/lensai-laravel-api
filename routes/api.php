@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth:sanctum'])->group(function () {
     // rotas para todos os usuarios
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/verifica-token', [AuthController::class, 'verifica_token']);
 
     // rota para apenas admin
     Route::middleware(['auth:sanctum', 'abilities:admin'])->group(function () {
