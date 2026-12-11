@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardAdminController;
 use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\PlanoController;
 use App\Http\Controllers\UserController;
@@ -30,6 +31,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::post('/users', [UserController::class, 'store']);
         Route::put('/users/{user}', [UserController::class, 'update']);
         Route::delete('/users/{user}', [UserController::class, 'destroy']);
+
+        Route::get('/dashboard/total-clientes', [DashboardAdminController::class, 'totalClientes']);
     });
 
     // rota apenas para user
