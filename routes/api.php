@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\PlanoController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth:sanctum'])->group(function () {
@@ -21,6 +22,12 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::post('/empresas', [EmpresaController::class, 'store']);
         Route::put('/empresas/{empresa}', [EmpresaController::class, 'update']);
         Route::delete('/empresas/{empresa}', [EmpresaController::class, 'destroy']);
+
+        Route::get('/users', [UserController::class, 'index']);
+        Route::get('/users/{user}', [UserController::class, 'show']);
+        Route::post('/users', [UserController::class, 'store']);
+        Route::put('/users/{user}', [UserController::class, 'update']);
+        Route::delete('/users/{user}', [UserController::class, 'destroy']);
     });
 
     // rota apenas para user
