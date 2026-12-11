@@ -25,6 +25,14 @@ class EmpresaFactory extends Factory
             'nome' => fake()->company(),
             'data_vencimento' => '2030-01-01',
             'ativo' => 1,
+            'cep' => fake()->randomNumber(8, true),
+            'estado' => fake()->state(),
+            'cidade' => fake()->city(),
+            'bairro' => fake()->streetName(),
+            'rua' => fake()->streetName(),
+            'numero' => fake()->randomNumber(5, true),
+            'email' => fake()->unique()->safeEmail(),
+            'razao_social' => fake()->company(),
         ];
     }
 }

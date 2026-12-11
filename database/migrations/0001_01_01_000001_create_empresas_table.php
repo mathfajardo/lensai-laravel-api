@@ -17,6 +17,14 @@ return new class extends Migration
             $table->enum('tipo_documento', ['cpf', 'cnpj']);
             $table->string('documento');
             $table->string('nome');
+            $table->string('razao_social');
+            $table->string('email')->unique();
+            $table->string('cep');
+            $table->string('estado');
+            $table->string('cidade');
+            $table->string('bairro');
+            $table->string('rua');
+            $table->integer('numero');
             $table->date('data_vencimento');
             $table->boolean('ativo')->default(true);
             $table->timestamps();

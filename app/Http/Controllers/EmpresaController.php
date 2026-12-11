@@ -7,6 +7,7 @@ use App\Models\Empresa;
 use App\Traits\HttpResponses;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class EmpresaController extends Controller
 {
@@ -31,6 +32,14 @@ class EmpresaController extends Controller
             'documento' => 'required',
             'nome' => 'required',
             'data_vencimento' => 'required',
+            'cep' => 'required',
+            'estado' => 'required',
+            'cidade' => 'required',
+            'bairro' => 'required',
+            'rua' => 'required',
+            'numero' => 'required|integer',
+            'email' => 'required|email|unique:empresas,email',
+            'razao_social' => 'required',
             'ativo' => 'required',
         ]);
 
@@ -69,6 +78,14 @@ class EmpresaController extends Controller
             'documento' => 'required',
             'nome' => 'required',
             'data_vencimento' => 'required',
+            'cep' => 'required',
+            'estado' => 'required',
+            'cidade' => 'required',
+            'bairro' => 'required',
+            'rua' => 'required',
+            'numero' => 'required|integer',
+            'email' => ['required', 'email', Rule::unique('empresas', 'email')->ignore($empresa)],
+            'razao_social' => 'required',
             'ativo' => 'required',
         ]);
 

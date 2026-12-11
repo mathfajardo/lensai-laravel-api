@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 
-#[Fillable(['plano_id', 'tipo_documento', 'documento', 'nome', 'data_vencimento', 'ativo'])]
+#[Fillable(['plano_id', 'tipo_documento', 'documento', 'nome', 'data_vencimento', 'ativo', 'cep', 'estado', 'cidade', 'bairro', 'rua', 'numero', 'email', 'razao_social'])]
 class Empresa extends Model
 {
     /** @use HasFactory<EmpresaFactory> */
